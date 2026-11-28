@@ -87,7 +87,7 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "revision": "a0cab350893936ad167b93efe280092b"
   }, {
     "url": "index.html",
-    "revision": "5ba3bf56cac768b6399b1b8e3325d4e1"
+    "revision": "196b92985957d57b8562435800660605"
   }, {
     "url": "icon.svg",
     "revision": "1b20d2ef6b3112db4b03220cde3b822a"
@@ -98,16 +98,16 @@ define(['./workbox-7e5eb42b'], (function (workbox) { 'use strict';
     "url": "assets/purify.es-BZxk_wWO.js",
     "revision": null
   }, {
-    "url": "assets/index.es-C3CzNvgr.js",
+    "url": "assets/index.es-D3oQLHgP.js",
     "revision": null
   }, {
-    "url": "assets/index-tNgmX87D.js",
+    "url": "assets/index-D8ZpVyrS.js",
     "revision": null
   }, {
-    "url": "assets/index-BakUy3cq.css",
+    "url": "assets/index-BIZsgs-v.css",
     "revision": null
   }, {
-    "url": "assets/html2canvas-lLpfCHDM.js",
+    "url": "assets/html2canvas-CyG7S0jg.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",

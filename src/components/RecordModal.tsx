@@ -400,20 +400,20 @@ export const RecordModal: React.FC<RecordModalProps> = ({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="w-full sm:max-w-md max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0B192C] shadow-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col gap-4 text-slate-900 dark:text-slate-100 animate-in slide-in-from-bottom duration-200">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-xs overflow-hidden overscroll-none animate-in fade-in duration-200">
+      <div className="w-full max-w-full sm:max-w-md max-h-[92dvh] overflow-y-auto overflow-x-hidden overscroll-contain touch-pan-y rounded-t-3xl sm:rounded-3xl bg-white dark:bg-[#0B192C] shadow-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 flex flex-col gap-4 text-slate-900 dark:text-slate-100 animate-in slide-in-from-bottom duration-200 box-border">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
-          <div className="flex items-center gap-2">
-            <div className={`flex items-center justify-center w-8 h-8 rounded-xl transition ${
+        <div className="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
+            <div className={`flex items-center justify-center w-8 h-8 rounded-xl shrink-0 transition ${
               isGlucoseOnly
                 ? 'bg-teal-500/10 text-teal-600 dark:text-teal-400'
                 : 'bg-cyan-500/10 text-cyan-500'
             }`}>
               {isGlucoseOnly ? <Droplet className="w-4 h-4" /> : <Calculator className="w-4 h-4" />}
             </div>
-            <div>
-              <h2 className="text-base font-bold text-slate-900 dark:text-white">
+            <div className="min-w-0">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white truncate">
                 {initialRecord
                   ? initialRecord.isGlucoseOnly
                     ? 'Editar Medição de Glicemia'
@@ -422,7 +422,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   ? 'Novo Registo de Glicemia'
                   : 'Novo Registo'}
               </h2>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
                 {isGlucoseOnly
                   ? 'Apenas valor da glicemia (sem comer e sem insulina)'
                   : 'Calculadora de dose e registo diário'}
@@ -432,13 +432,13 @@ export const RecordModal: React.FC<RecordModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+            className="p-1.5 rounded-full shrink-0 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <form onSubmit={handleSave} className="flex flex-col gap-4">
+        <form onSubmit={handleSave} className="flex flex-col gap-4 min-w-0 w-full">
           {/* Validation Banner */}
           {validationError && (
             <div className="flex items-start gap-2 p-3 rounded-2xl bg-red-50 dark:bg-red-950/60 border border-red-200 dark:border-red-900/60 text-red-700 dark:text-red-300 text-xs">
@@ -478,7 +478,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
           )}
 
           {/* Meal Selection */}
-          <div>
+          <div className="min-w-0">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
               Refeição
             </label>
@@ -493,7 +493,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                       setMeal(m);
                       setCalcPerformed(false);
                     }}
-                    className={`py-2 px-2 text-xs font-semibold rounded-xl border text-center transition active:scale-95 ${
+                    className={`min-w-0 py-2 px-1.5 text-[11px] sm:text-xs font-semibold rounded-xl border text-center truncate transition active:scale-95 ${
                       isSelected
                         ? 'bg-cyan-500 border-cyan-500 text-white shadow-xs'
                         : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
@@ -507,18 +507,18 @@ export const RecordModal: React.FC<RecordModalProps> = ({
           </div>
 
           {/* Opções Rápidas de Registo */}
-          <div className="space-y-2">
+          <div className="space-y-2 min-w-0">
             {/* Opção: Apenas Glicemia (Sem comer e sem insulina) */}
             <div
-              className={`flex items-center justify-between p-3 rounded-2xl border transition ${
+              className={`flex items-center justify-between gap-2 p-3 rounded-2xl border transition min-w-0 ${
                 isGlucoseOnly
                   ? 'bg-teal-50 dark:bg-teal-950/40 border-teal-300 dark:border-teal-700/80 shadow-xs'
                   : 'bg-slate-50/70 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800'
               }`}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0 flex-1">
                 <div
-                  className={`p-2 rounded-xl transition ${
+                  className={`p-2 rounded-xl shrink-0 transition ${
                     isGlucoseOnly
                       ? 'bg-teal-600 text-white shadow-xs'
                       : 'bg-teal-100 dark:bg-teal-900/50 text-teal-600 dark:text-teal-300'
@@ -526,11 +526,11 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                 >
                   <Droplet className="w-4 h-4" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="text-xs font-bold text-slate-900 dark:text-white block">
                     Apenas Glicemia
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">
                     Sem comer e sem insulina (apenas medição)
                   </span>
                 </div>
@@ -563,10 +563,10 @@ export const RecordModal: React.FC<RecordModalProps> = ({
 
             {/* Opção: Apenas Correção */}
             {!isGlucoseOnly && (
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900/60 transition">
-                <div className="flex items-center gap-2.5">
+              <div className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-900/60 transition min-w-0">
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div
-                    className={`p-2 rounded-xl transition ${
+                    className={`p-2 rounded-xl shrink-0 transition ${
                       isCorrectionOnly
                         ? 'bg-purple-500 text-white shadow-xs'
                         : 'bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-300'
@@ -574,11 +574,11 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   >
                     <Syringe className="w-4 h-4" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs font-bold text-slate-900 dark:text-white block">
                       Apenas Correção
                     </span>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400">
+                    <span className="text-[10px] text-slate-500 dark:text-slate-400 block leading-tight">
                       Dose corretiva de insulina sem comer (0g HC)
                     </span>
                   </div>
@@ -610,12 +610,12 @@ export const RecordModal: React.FC<RecordModalProps> = ({
           </div>
 
           {/* Glucose and Carbs Inputs */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-2 gap-3 min-w-0">
+            <div className="min-w-0">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Glicemia <span className="text-[10px] text-slate-400">(mg/dL)</span>
               </label>
-              <div className="relative">
+              <div className="relative min-w-0">
                 <input
                   type="number"
                   inputMode="numeric"
@@ -628,7 +628,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   value={glucose}
                   onChange={(e) => handleGlucoseChange(e.target.value)}
                   onBlur={handleGlucoseBlur}
-                  className="w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white font-mono text-base focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                  className="w-full min-w-0 max-w-full px-3 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white font-mono text-base focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
                 />
               </div>
               <span className="text-[10px] text-slate-400 block mt-0.5">
@@ -636,11 +636,11 @@ export const RecordModal: React.FC<RecordModalProps> = ({
               </span>
             </div>
 
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Hidratos <span className="text-[10px] text-slate-400">(gramas)</span>
               </label>
-              <div className="relative">
+              <div className="relative min-w-0">
                 <input
                   type="number"
                   inputMode="decimal"
@@ -658,7 +658,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   disabled={isCorrectionOnly || isGlucoseOnly}
                   value={isCorrectionOnly || isGlucoseOnly ? '' : carbs}
                   onChange={(e) => handleCarbsChange(e.target.value)}
-                  className={`w-full px-3 py-2.5 rounded-xl border font-mono text-base transition ${
+                  className={`w-full min-w-0 max-w-full px-3 py-2.5 rounded-xl border font-mono text-base transition ${
                     isGlucoseOnly
                       ? 'border-teal-200 dark:border-teal-900/60 bg-teal-50/50 dark:bg-teal-950/20 text-teal-700 dark:text-teal-300 cursor-not-allowed select-none'
                       : isCorrectionOnly
@@ -710,8 +710,8 @@ export const RecordModal: React.FC<RecordModalProps> = ({
           )}
 
           {/* Date and Time */}
-          <div className="grid grid-cols-2 gap-3">
-            <div>
+          <div className="grid grid-cols-2 gap-3 min-w-0">
+            <div className="min-w-0">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Data
               </label>
@@ -723,10 +723,10 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   setCalcResult(null);
                   setCalcPerformed(false);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                className="w-full min-w-0 max-w-full appearance-none px-2.5 sm:px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
               />
             </div>
-            <div>
+            <div className="min-w-0">
               <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                 Hora
               </label>
@@ -738,7 +738,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
                   setCalcResult(null);
                   setCalcPerformed(false);
                 }}
-                className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+                className="w-full min-w-0 max-w-full appearance-none px-2.5 sm:px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
               />
             </div>
           </div>
@@ -796,7 +796,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
           )}
 
           {/* Notes (Optional) */}
-          <div>
+          <div className="min-w-0">
             <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               Notas (Opcional)
             </label>
@@ -805,7 +805,7 @@ export const RecordModal: React.FC<RecordModalProps> = ({
               placeholder="Ex: Exercício prévio, pizza, medição em jejum, etc."
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
+              className="w-full min-w-0 max-w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-slate-900 dark:text-white text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-cyan-500 transition"
             />
           </div>
 
